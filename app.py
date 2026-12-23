@@ -47,4 +47,10 @@ demo = gr.Interface(
     description="Generate MCQs, short-answer, or interview-style questions from given content using Gemini."
 )
 
-demo.launch(debug=True)
+port = int(os.environ.get("PORT", 10000))
+
+demo.launch(
+    server_name="0.0.0.0",
+    server_port=port,
+    share=False
+)
